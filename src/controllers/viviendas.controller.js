@@ -5,7 +5,7 @@ const getViviendas = (req, res) => {
 }
  
 
-const getVivienda = (req, res) => {
+const getViviendaById = (req, res) => {
     const viviendas = viviendasService.getViviendaById(req.params.id);
     
     if(!viviendas) {
@@ -30,7 +30,7 @@ const addVivienda = (req, res) => {
     const nuevaVivienda = viviendasService.addVivienda(req.body);
     res.status(200).json(nuevaVivienda);
 }
-const removeVivienda = (req, res) => {
+const deleteVivienda = (req, res) => {
     const eliminado = viviendasService.deleteVivienda(req.params.id);
     if(!eliminado){
         return res.status(404).json({ 
@@ -44,8 +44,8 @@ const removeVivienda = (req, res) => {
 
 export default {
     getViviendas,
-    getVivienda,
+    getViviendaById,
     putVivienda,
-    removeVivienda,
+    deleteVivienda,
     addVivienda
 }

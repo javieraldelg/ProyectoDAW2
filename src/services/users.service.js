@@ -27,3 +27,5 @@ export default {
     createUser,
     deleteUser
 }
+
+//prueba de conexion desde casa Oscar

@@ -2,7 +2,7 @@ export const validateBody = (schema) => {
     return (req, res, next) => {
         const { error , value } = schema.validate(req.body, {
             abortEarly: false, // Devuelve TODOS los errores de golpe, no se para en el primero
-            stripUknown: true, // Elimina campos extra que alguien intente colar y no estén en el schema
+            stripUnknown: true, // Elimina campos extra que alguien intente colar y no estén en el schema
         });
 
         if (error) {

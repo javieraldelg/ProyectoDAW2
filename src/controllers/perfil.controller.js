@@ -17,6 +17,11 @@ const getPerfilById = (req,res) =>{
     res.status(200).json(perfil)
 }
 
+const createPerfil = (req,res) =>{
+    const newPerfil = perfilService.addPerfil(req.body);
+    res.status(200).json(newPerfil);
+}
+
 const updatePerfil = (req,res) =>{
     const actualizado = perfilService.updatePerfil(req.body, req.params.id);
 
@@ -46,6 +51,7 @@ const deletePerfil = (req,res) =>{
 export default {
     getPerfiles,
     getPerfilById,
+    createPerfil,
     updatePerfil,
     deletePerfil
 };

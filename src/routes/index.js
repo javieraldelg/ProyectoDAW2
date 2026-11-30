@@ -3,7 +3,7 @@ const router = express.Router();
 
 import usuarioRoutes from "./usuario.routes.js";
 import perfilRoutes from "./perfil.routes.js";
-import viviendaRoutes from "./vivienda.routes.js";
+import viviendaRoutes from "./viviendas.routes.js";
 
 router.use("/usuarios", usuarioRoutes);
 router.use("/perfiles", perfilRoutes);

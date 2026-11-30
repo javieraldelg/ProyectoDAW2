@@ -25,7 +25,7 @@ router.get("/", perfilController.getPerfiles);
 
 /**
  * @swagger
- * /api/perfiles/{id}
+ * /api/perfiles/{id}:
  *  get:
  *      summary: Obtiene un perfil por su ID
  *      tags: [Perfiles]
@@ -46,16 +46,21 @@ router.get("/:id", perfilController.getPerfilById);
 /**
  * @swagger
  * /api/perfiles:
- *  post:
- *      summary: Crea un nuevo perfil
- *      tags: [Perfiles]
- *      requestBody:
- *          required: true
- *          content:
- *              application/json:
- *                  schema:
- *                      type: object
- *             required: [usuario_id, nombre_completo, dni, telefono, birthdate]
+ *   post:
+ *     summary: Crea un nuevo perfil
+ *     tags: [Perfiles]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - usuario_id
+ *               - nombre_completo
+ *               - dni
+ *               - telefono
+ *               - birthdate
  *             properties:
  *               usuario_id:
  *                 type: integer
@@ -72,12 +77,12 @@ router.get("/:id", perfilController.getPerfilById);
  *               birthdate:
  *                 type: string
  *                 format: date
- *                 example: "1998-05-14"
- *      responses:
- *          200:
- *              description: Perfil creado correctamente
- *          404:
- *              description: Error al crear el perfil
+ *                 example: "12/12/2012"
+ *     responses:
+ *       201:
+ *         description: Perfil creado correctamente
+ *       400:
+ *         description: Datos incorrectos
  */
 router.post("/", validateBody(createPerfilSchema), perfilController.createPerfil);
 

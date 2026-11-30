@@ -1,11 +1,14 @@
 import express from "express";
 import swaggerUI from "swagger-ui-express";
 import swaggerJsdoc from "swagger-jsdoc";
+import apiRoutes from "./routes/index.js";
 const app = express();
 
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+
 
 const swaggerOptions = {
     definition: {
@@ -25,3 +28,5 @@ app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerDocs));
 app.listen(PORT, () => {
     console.log(`Servidor escuchando en el puerto ${PORT}`);
 });
+
+app.use("/api", apiRoutes);

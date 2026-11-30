@@ -12,12 +12,12 @@ import {
 /**
  * @swagger
  * /api/viviendas:
- * get:
- *    summary: Obtiene todas las viviendas
- *   tags: [Viviendas]
- *  responses:
- *     200:
- *       description: Lista de viviendas
+ *      get:
+ *          summary: Obtiene todas las viviendas
+ *          tags: [Viviendas]
+ *          responses:
+ *              200:
+ *              description: Lista de viviendas
 */
 router.get("/", viviendaController.getViviendas);
 

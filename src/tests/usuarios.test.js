@@ -25,7 +25,7 @@ describe("Endpoints de /api/usuarios", () => {
         const res = await request(app).post("/api/usuarios").send({
             email: "test.jest@homeswap.com",
             password: "passowrd123",
-            rol: "USER",
+            role: "USER",
         });
 
         expect(res.statusCode).toBe(201);
@@ -38,10 +38,10 @@ describe("Endpoints de /api/usuarios", () => {
     test("PATCH /api/usuarios/:id debería actualizar solo el rol", async () => {
         const res = await request(app)
             .patch(`/api/usuarios/${createdUserId}`)
-            .send({ rol: "ADMIN"});
+            .send({ role: "ADMIN"});
         
         expect(res.statusCode).toBe(200);
-        expect(res.body.rol).toBe("ADMIN");
+        expect(res.body.role).toBe("ADMIN");
     });
 
     test("DELETE /api/usuarios/:id debería eliminar el usuario creado", async () => {

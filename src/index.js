@@ -33,3 +33,5 @@ if(process.env.NODE_ENV !== "jest") {
 }
 
 app.use("/api", apiRoutes);
+
+export default app;

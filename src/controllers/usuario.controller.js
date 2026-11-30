@@ -5,18 +5,23 @@ const getUsuarios = (req, res) => {
     res.json(usuarios);
 };
 
-const getusuario = (req, res) => {
+const getUsuarioById = (req, res) => {
     const usuario = usuarioService.getUsuarioById(req.params.id);
     if(!usuario) {
-        return res.status(404).jsojn({
+        return res.status(404).json({
             mensaje: "Usuario no encontrado"
         });
     }
     res.json(usuario);
 };
 
-const putUsuario = (req, res) => {
-    const actualizado = usuarioService.putUsuario(req.body, req.params.id);
+const postUsuario = (req, res) => {
+    const creado = usuarioService.addUsuario(req.body);
+    res.status(201).json(creado);
+}
+
+const patchUsuario = (req, res) => {
+    const actualizado = usuarioService.patchUsuario(req.body, req.params.id);
     if(!actualizado) {
         return res.status(404).json({
             mensaje: "Usuario no encontrado"
@@ -40,7 +45,7 @@ const removeUsuario = (req, res) => {
 export default {
     getUsuarios,
     getUsuarioById,
-    addUsuario,
-    putUsuario,
-    deleteUsuario
+    postUsuario,
+    patchUsuario,
+    removeUsuario
 };

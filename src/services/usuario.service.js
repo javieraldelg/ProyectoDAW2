@@ -1,7 +1,7 @@
 import usuariosData from "../data/usuarios.json" with { type: "json" };
 import saveToJSON from "../data/data.js";
 
-const getUsuarios = () => usuariosData();
+const getUsuarios = () => usuariosData;
 
 const getUsuarioById = (id) => {
     return usuariosData.find((u) => u.id === parseInt(id));
@@ -20,7 +20,7 @@ const addUsuario = (datos) => {
     return newUsuario;
 };
 
-const putUsuario = (datos, id) => {
+const patchUsuario = (datos, id) => {
     const index = usuariosData.findIndex((u) => u.id === parseInt(id));
     if (index === -1) return null;
 
@@ -47,6 +47,6 @@ export default {
     getUsuarios,
     getUsuarioById,
     addUsuario,
-    putUsuario,
+    patchUsuario,
     deleteUsuario
 };

@@ -1,22 +1,16 @@
 import express from "express";
 const router = express.Router();
 
-import {
-    getViviendas,
-    getViviendaById,
-    putVivienda,
-    deleteVivienda,
-    addVivienda
-} from "../controllers/viviendas.controller"
+import viviendaController from "../controllers/viviendas.controller.js"
 
 import { validateBody } from "../middlewares/validate.middleware.js";
 import {
     createViviendaSchema,
-    updateViviendaSchema,
+    patchViviendaSchema,
 } from "../schemas/vivienda.schema.js";
 
-/** 
- * @swagger 
+/**
+ * @swagger
  * /api/viviendas:
  * get:
  *    summary: Obtiene todas las viviendas
@@ -25,7 +19,7 @@ import {
  *     200:
  *       description: Lista de viviendas
 */
-router.get("/", getViviendas);
+router.get("/", viviendaController.getViviendas);
 
 /**
  * @swagger
@@ -45,8 +39,8 @@ router.get("/", getViviendas);
  *   400:
  *  description: Vivienda no encontrada
  */
-router.get("/:id", getViviendaById);
-  
+router.get("/:id", viviendaController.getViviendaById);
+
 /**
  * @swagger
  * /api/viviendas:
@@ -64,7 +58,7 @@ router.get("/:id", getViviendaById);
  *         usuario_id:
  *          type: integer
  *          example: 1
- *         ubicacion: 
+ *         ubicacion:
  *          type: string
  *          example: Calle Falsa 123
  *         m2:
@@ -81,10 +75,48 @@ router.get("/:id", getViviendaById);
  *      description: Vivienda creada correctamente
  *     400:
  *      description: Error al crear la vivienda
- * 
+ *
  */
-router.post("/", validateBody(createViviendaSchema), addVivienda);
+router.post("/", validateBody(createViviendaSchema), viviendaController.addVivienda);
 
+/**
+ * @swagger
+ * /api/viviendas/{id}:
+ *   patch:
+ *     summary: Actualiza parcialmente una vivienda existente
+ *     tags: [Viviendas]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               ubicacion:
+ *                 type: string
+ *               habitaciones:
+ *                 type: integer
+ *               m2:
+ *                 type: integer
+ *               mascota:
+ *                 type: boolean
+ *               video:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Vivienda actualizada
+ *       400:
+ *         description: Error de validación (Joi)
+ *       404:
+ *         description: Vivienda no encontrada
+ */
+router.patch("/:id", validateBody(patchViviendaSchema), viviendaController.patchVivienda);
 
 /**
  * @swagger
@@ -105,6 +137,6 @@ router.post("/", validateBody(createViviendaSchema), addVivienda);
  *      400:
  *        description: Vivienda no encontrada
  */
-router.delete("/:id", deleteVivienda)
+router.delete("/:id", viviendaController.deleteVivienda)
 
 export default router;

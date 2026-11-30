@@ -1,7 +1,7 @@
 import viviendasData from "../data/viviendas.json" with { type: "json" };
 import saveToJSON from "../data/data.js";
 
-const getViviendas = () => viviendasData();
+const getViviendas = () => viviendasData;
 
 const getViviendaById = (id) => {
     return viviendasData.find((v) => v.id === parseInt(id));
@@ -20,7 +20,7 @@ const addVivienda = (datos) => {
     return newVivienda;
 };
 
-const putVivienda = (datos, id) => {
+const patchVivienda = (datos, id) => {
     const index = viviendasData.findIndex((v) => v.id === parseInt(id));
     if (index === -1) return null;
 
@@ -47,6 +47,6 @@ export default {
     getViviendas,
     getViviendaById,
     addVivienda,
-    putVivienda,
+    patchVivienda,
     deleteVivienda
 };

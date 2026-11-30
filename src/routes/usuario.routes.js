@@ -1,18 +1,12 @@
 import express from "express";
 const router = express.Router();
 
-import {
-    getUsuarios,
-    getUsuarioById,
-    addUsuario,
-    putUsuario,
-    deleteUsuario
-} from "../controllers/usuario.controller.js";
+import usuarioController from "../controllers/usuario.controller.js";
 
 import { validateBody } from "../middlewares/validate.middleware.js";
 import {
     createUsuarioSchema,
-    updateUsuarioSchema,
+    patchUsuarioSchema,
 } from "../schemas/usuario.schema.js";
 
 /**
@@ -25,7 +19,7 @@ import {
  *          200:
  *              description: Lista de usuarios
  */
-router.get("/", getUsuarios);
+router.get("/", usuarioController.getUsuarios);
 
 /**
  * @swagger
@@ -46,7 +40,7 @@ router.get("/", getUsuarios);
  *              description: Usuario no encontrado
  */
 
-router.get("/:id", getUsuario);
+router.get("/:id", usuarioController.getUsuarioById);
 
 /**
  * @swagger
@@ -78,12 +72,12 @@ router.get("/:id", getUsuario);
  *       400:
  *         description: Error de validación (Joi)
  */
-router.post("/", validateBody(createUsuarioSchema), postUsuario);
+router.post("/", validateBody(createUsuarioSchema), usuarioController.postUsuario);
 
 /**
  * @swagger
  * /api/usuarios/{id}:
- *   put:
+ *   patch:
  *     summary: Actualiza un usuario existente
  *     tags: [Usuarios]
  *     parameters:
@@ -114,7 +108,7 @@ router.post("/", validateBody(createUsuarioSchema), postUsuario);
  *       404:
  *         description: Usuario no encontrado
  */
-router.put("/:id", validateBody(updateUsuarioSchema), putUsuario);
+router.patch("/:id", validateBody(patchUsuarioSchema), usuarioController.patchUsuario);
 
 /**
  * @swagger
@@ -134,6 +128,6 @@ router.put("/:id", validateBody(updateUsuarioSchema), putUsuario);
  *       404:
  *         description: Usuario no encontrado
  */
-router.delete("/:id", removeUsuario);
+router.delete("/:id", usuarioController.removeUsuario);
 
 export default router;

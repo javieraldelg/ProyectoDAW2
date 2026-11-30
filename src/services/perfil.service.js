@@ -1,7 +1,7 @@
 import perfilData from "../data/perfil_usuarios.json" with {type: "json"};
-import saveToJSON from "../data/dato.js";
+import saveToJSON from "../data/data.js";
 
-const getPerfiles = () => perfilData();
+const getPerfiles = () => perfilData;
 
 const getPerfilById = (id) => {
     return perfilData.find((i) => i.id == parseInt(id));
@@ -21,7 +21,7 @@ const addPerfil = (datos) => {
     return newPerfil;
 };
 
-const updatePerfil = (datos, id) => {
+const patchPerfil = (datos, id) => {
 
     const index = perfilData.findIndex((i) => i.id === parseInt(id));
 
@@ -56,6 +56,6 @@ export default{
     getPerfiles,
     getPerfilById,
     addPerfil,
-    updatePerfil,
+    patchPerfil,
     deletePerfil
 }

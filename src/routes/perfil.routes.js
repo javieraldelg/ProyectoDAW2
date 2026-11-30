@@ -7,7 +7,7 @@ import { validateBody } from "../middlewares/validate.middleware.js";
 
 import {
     createPerfilSchema,
-    updatePerfilSchema,
+    patchPerfilSchema,
 } from "../schemas/perfil.schema.js";
 
 /**
@@ -41,7 +41,7 @@ router.get("/", perfilController.getPerfiles);
  *          404:
  *              description: Perfil no encontrado
  */
-router.get("/", perfilController.getPerfilById);
+router.get("/:id", perfilController.getPerfilById);
 
 /**
  * @swagger
@@ -77,14 +77,14 @@ router.get("/", perfilController.getPerfilById);
  *          200:
  *              description: Perfil creado correctamente
  *          404:
- *              description: Error al crear el perfil              
+ *              description: Error al crear el perfil
  */
 router.post("/", validateBody(createPerfilSchema), perfilController.createPerfil);
 
 /**
  * @swagger
  * /api/perfiles/{id}:
- *   put:
+ *   patch:
  *     summary: Actualiza un perfil
  *     tags: [Perfiles]
  *     parameters:
@@ -105,7 +105,7 @@ router.post("/", validateBody(createPerfilSchema), perfilController.createPerfil
  *       404:
  *         description: Perfil no encontrado
  */
-router.put("/:id", validateBody(updatePerfilSchema), perfilController.updatePerfil);
+router.patch("/:id", validateBody(patchPerfilSchema), perfilController.patchPerfil);
 
 /**
  * @swagger

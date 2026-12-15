@@ -7,9 +7,29 @@
     <title>Crear Perfil</title>
 </head>
 <body>
+    <header class="cabecera">
+        <p class="logo">LOGO</p>
+        <nav class="menu-container">
+            <ul>
+                <li>Menú</li>
+            </ul>
+        </nav>
+        <input type="search" class="search">
+    </header>
     <div class="container">
-        <h1>Completar perfil</h1>
-        
+        <h1 class="page-title">Completar perfil</h1>
+        <section class="form-container">
+            <form class="form">
+                <div class="form__field">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" min="3" required>
+                </div>
+                <div class="form__field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </form>
+        </section>
     </div>
 </body>
 </html>
